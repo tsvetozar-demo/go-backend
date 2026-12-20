@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: m2m-go-backend
+    ports:
+      - "3003:3003"
+    restart: unless-stopped

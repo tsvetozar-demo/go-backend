@@ -1,0 +1,7 @@
+[
+  [ "gosper-glider-gun", 20, 20 ],
+  [ "gosper-glider-gun", 20, -50 ],
+  [ "gosper-glider-gun", -50, 20 ],
+  [ "gosper-glider-gun", -50, -50 ]
+]
+
