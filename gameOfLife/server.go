@@ -1,4 +1,4 @@
-package main
+package gameOfLife
 
 import (
 	"context"
@@ -98,7 +98,7 @@ func (s *Server) Run(ctx context.Context, step time.Duration) {
 	}
 }
 
-func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {
+func (s *Server) HandleHealth(w http.ResponseWriter, _ *http.Request) {
 	s.mu.RLock()
 	connections := len(s.clients)
 	s.mu.RUnlock()
@@ -109,7 +109,7 @@ func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {
 	})
 }
 
-func (s *Server) handleWebSocket(w http.ResponseWriter, r *http.Request) {
+func (s *Server) HandleWebSocket(w http.ResponseWriter, r *http.Request) {
 	conn, err := upgrader.Upgrade(w, r, nil)
 	if err != nil {
 		return

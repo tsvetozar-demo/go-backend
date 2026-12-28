@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"m2m-services-test/go-backend/gameOfLife"
 	"net/http"
 	"os"
 	"strconv"
@@ -11,7 +12,7 @@ import (
 )
 
 func main() {
-	startEntries, err := readLifeStart(nil)
+	startEntries, err := gameOfLife.ReadLifeStart(nil)
 	if err != nil {
 		log.Println(err)
 		fmt.Println("Continue with default built in start life forms")
@@ -24,7 +25,7 @@ func main() {
 		port = "3003"
 	}
 
-	server := NewServer(startEntries)
+	server := gameOfLife.NewServer(startEntries)
 	step := 200 * time.Millisecond
 	if value, err := strconv.Atoi(os.Getenv("TICK_INTERVAL_MS")); err == nil && value > 0 {
 		step = time.Duration(value) * time.Millisecond
@@ -32,8 +33,8 @@ func main() {
 	go server.Run(context.Background(), step)
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/health", server.handleHealth)
-	mux.HandleFunc("/ws", server.handleWebSocket)
+	mux.HandleFunc("/health", server.HandleHealth)
+	mux.HandleFunc("/ws", server.HandleWebSocket)
 
 	log.Printf("HTTP server listening on :%s", port)
 	log.Printf("WebSocket endpoint: ws://localhost:%s/ws", port)

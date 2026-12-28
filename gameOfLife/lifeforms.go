@@ -1,4 +1,4 @@
-package main
+package gameOfLife
 
 type lifeFormDef []struct{ x, y lifecoord }
 

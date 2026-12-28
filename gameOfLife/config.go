@@ -1,4 +1,4 @@
-package main
+package gameOfLife
 
 import (
 	"encoding/json"
@@ -44,7 +44,7 @@ type startEntry struct {
 	lifeForm *lifeFormDef
 }
 
-func readLifeStart(lifeFormDefs lifeFormMap) ([]startEntry, error) {
+func ReadLifeStart(lifeFormDefs lifeFormMap) ([]startEntry, error) {
 	if lifeFormDefs == nil {
 		var err error
 		lifeFormDefs, err = readLifeForms()
