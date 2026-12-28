@@ -15,6 +15,14 @@ cd /path-to-project/go-backend
 go run .
 ```
 
+## Tests
+I've added a few tests to make sure bits and update frames with deltas are corretly produced.
+
+Run tests with:
+```sh
+go test ./...
+```
+
 ## Docker
 
 If you don't have `Go` installed, you can use docker, which will create and run an isolated container and environment (nothing will be installed on your computer you can remove the container any time).
